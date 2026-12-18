@@ -1,0 +1,24 @@
+[package]
+name = "freecell"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "FreeCell with a modern, flat look"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "wayland", "x11"] }
+resvg = { version = "0.51", default-features = false, features = ["text"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
